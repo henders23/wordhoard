@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordhoard: add a text</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3443B8}a:hover{color:#232F8A}
+button,select{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100vh;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#151A2D">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 40px;background:#FFFFFF;border-bottom:1px solid #E1E4EA">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#151A2D;text-decoration:none">Wordhoard</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Home</a>
+<a href="Practice.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Practice</a>
+<a href="Hoard.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Saved</a>
+</nav>
+</header>
+<main style="flex:1;width:100%;max-width:1280px;margin:0 auto;min-width:0;box-sizing:border-box;padding:28px 40px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-0.01em">Add a text</h1>
+<p style="margin:0;font-size:15px;color:#555B6E">Bring something you have to read anyway: an article, a chapter, a set reading.</p>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:700">1 · Upload or paste</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;border:1.5px dashed #8B92A5;border-radius:12px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#151A2D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5"/><path d="M10 16h5"/></svg>
+<div style="flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">green-roofs-urban-heat.pdf</span>
+<span style="font-size:13px;color:#555B6E">14 pages · uploaded</span>
+</div>
+<button type="button" style="min-height:44px;padding:0 14px;border:1px solid #C5CAD6;border-radius:10px;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">Replace</button>
+</div>
+<button type="button" style="align-self:flex-start;min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Paste text instead</button>
+</section>
+<section style="background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:16px;font-weight:700">2 · Subject and section</h2>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="subject" style="font-size:14px;font-weight:600">Your subject</label>
+<select id="subject" style="min-height:44px;padding:0 12px;border:1px solid #8B92A5;border-radius:10px;background:#FFFFFF;color:#151A2D;font-size:15px">
+<option>Urban Planning · Climate and Cities</option>
+<option>Urban Planning · Urban Governance</option>
+<option>Urban Planning · Housing Policy</option>
+</select>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#555B6E">Used to find the key terms of your field in this text.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:14px;font-weight:600">Section to study</h3>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#555B6E">About 600 to 1,000 words works best: a short section gets closer reading. You can add the next section afterwards.</p>
+</div>
+<div role="radiogroup" aria-label="Section to study" style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ sections }}" as="item" hint-placeholder-count="4">
+<label style="min-height:52px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:6px 14px;border-radius:12px;cursor:pointer;background:{{ item.bg }};border:1.5px solid {{ item.border }}">
+<input type="radio" name="section" checked="{{ item.selected }}" onChange="{{ item.pick }}" style="width:20px;height:20px;margin:0;accent-color:#151A2D">
+<span style="flex:1;min-width:0;font-size:15px;font-weight:600">{{ item.name }}</span>
+<span style="font-size:13px;color:#555B6E">{{ item.words }}</span>
+<span style="flex:none;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:{{ item.tagBg }};color:{{ item.tagColor }}">{{ item.tag }}</span>
+</label>
+</sc-for>
+</div>
+</section>
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">Preview</p>
+<h2 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;line-height:1.2">{{ pickedName }}</h2>
+<span style="font-size:14px;color:#555B6E">{{ pickedWords }}</span>
+</div>
+<p style="margin:0;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.6">{{ pickedExcerpt }}</p>
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid #E1E4EA">
+<h3 style="margin:0;font-size:14px;font-weight:700">What happens next</h3>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45">
+<li>Read the section for meaning first.</li>
+<li>Mark any sentence you had to read twice.</li>
+<li>Work on those sentences and save the words that made them hard.</li>
+</ol>
+</div>
+<a href="Read.dc.html" style="min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#151A2D;color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none">Open this section</a>
+</section>
+<section style="background:#ECEEF2;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:15px;font-weight:700">Your text and your data</h2>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45">
+<li>Only the section you choose is sent for analysis.</li>
+<li>Wordhoard stores the sentences you study, not the whole article.</li>
+<li>Your texts and saved words are private to your account.</li>
+<li>[DATA POLICY: where text is processed and how long it is kept]</li>
+<li>Upload only readings you are allowed to copy for study. [LINK TO UNIVERSITY GUIDANCE]</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { picked: 'discussion' };
+}
+renderVals() {
+const picked = this.state.picked;
+const good = { tag: 'Good length', tagBg: '#E3F2EA', tagColor: '#1E5E43' };
+const long = { tag: 'Study in two parts', tagBg: '#FBE6A9', tagColor: '#5C3A00' };
+const rows = [
+{ id: 'intro', name: 'Introduction', words: '640 words', excerpt: 'Cities are warming faster than the regions that surround them. This paper asks how far planted roofs can offset that trend in dense districts…', ...good },
+{ id: 'review', name: 'Literature review', words: '2,310 words', excerpt: 'Early work on urban heat focused on surface materials. More recent studies have turned to vegetation, with mixed and sometimes contested results…', ...long },
+{ id: 'methods', name: 'Methods', words: '880 words', excerpt: 'Night-time air temperature was recorded at 42 sites over two summers. Sites were grouped according to the proportion of planted roof area…', ...good },
+{ id: 'discussion', name: 'Discussion', words: '842 words', excerpt: 'Urban heat islands are widely regarded as a growing risk to public health. Recent studies suggest that green roofs may mitigate peak summer temperatures…', ...good }
+];
+const sel = rows.find((r) => r.id === picked);
+return {
+pickedName: sel.name,
+pickedWords: sel.words + ' · ' + sel.tag.toLowerCase(),
+pickedExcerpt: sel.excerpt,
+sections: rows.map((r) => ({
+...r,
+selected: r.id === picked,
+bg: r.id === picked ? '#FFFFFF' : '#F5F6F8',
+border: r.id === picked ? '#151A2D' : '#C5CAD6',
+pick: () => this.setState({ picked: r.id })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

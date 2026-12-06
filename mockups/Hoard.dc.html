@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordhoard: saved sentences and words</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3443B8}a:hover{color:#232F8A}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100vh;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#151A2D">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 40px;background:#FFFFFF;border-bottom:1px solid #E1E4EA">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#151A2D;text-decoration:none">Wordhoard</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Home</a>
+<a href="Practice.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Practice</a>
+<a href="Hoard.dc.html" aria-current="page" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#ECEEF2;color:#151A2D;font-size:15px;font-weight:600;text-decoration:none">Saved</a>
+</nav>
+</header>
+<main style="flex:1;width:100%;max-width:1280px;margin:0 auto;min-width:0;box-sizing:border-box;padding:28px 40px 40px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-0.01em">Saved sentences and words</h1>
+<p style="margin:0;font-size:15px;color:#555B6E">6 sentences and 21 words from 3 texts · 9 used correctly in your own sentences · 4 marked as known</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<input id="search" type="search" aria-label="Search saved sentences and words" placeholder="Search saved sentences and words" value="{{ q }}" onChange="{{ onQ }}" style="flex:1 1 260px;min-height:44px;box-sizing:border-box;padding:0 14px;border:1.5px solid #8B92A5;border-radius:10px;background:#FFFFFF;font-family:inherit;font-size:15px;color:#151A2D">
+<button type="button" style="min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">Create a summary to share</button>
+</div>
+<div role="group" aria-label="How to list what you saved" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}" style="min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;background:{{ v.bg }};border:1.5px solid {{ v.border }};color:{{ v.color }}">{{ v.label }}</button>
+</sc-for>
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="0">
+<button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height:44px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;background:{{ f.bg }};border:1px solid {{ f.border }};color:#151A2D">{{ f.label }}</button>
+</sc-for>
+</div>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{ bySentence }}" hint-placeholder-val="{{ true }}">
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<li style="background:#FFFFFF;border:1.5px solid {{ g.border }};border-radius:14px;overflow:hidden">
+<div style="display:flex;align-items:stretch">
+<button type="button" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" style="flex:1;min-width:0;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 16px;border:0;background:transparent;color:#151A2D;text-align:left">
+<span style="font-family:Newsreader,Georgia,serif;font-size:18px;font-weight:600;line-height:1.25">{{ g.short }}</span>
+<span style="font-size:13px;color:#555B6E">{{ g.meta }}</span>
+</button>
+<button type="button" aria-expanded="{{ g.open }}" aria-label="{{ g.toggleLabel }}" onClick="{{ g.toggle }}" style="flex:none;width:52px;display:flex;align-items:center;justify-content:center;border:0;border-left:1px solid #ECEEF2;background:transparent;color:#151A2D">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:{{ g.chevron }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+</div>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+<ul style="list-style:none;margin:0;padding:0 12px 12px 28px;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ g.items }}" as="item" hint-placeholder-count="2">
+<li>
+<button type="button" aria-pressed="{{ item.on }}" onClick="{{ item.pick }}" style="width:100%;min-height:52px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:6px 14px;border-radius:10px;text-align:left;color:#151A2D;background:#F5F6F8;border:1.5px solid {{ item.border }}">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:17px;font-weight:600;line-height:1.2">{{ item.term }}</span>
+<span style="font-size:13px;color:#555B6E">{{ item.kind }}</span>
+</span>
+<span style="flex:none;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:{{ item.dueBg }}">{{ item.due }}</span>
+</button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+<button type="button" style="align-self:flex-start;min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Show 2 more sentences</button>
+</sc-if>
+<sc-if value="{{ flat }}" hint-placeholder-val="{{ false }}">
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="7">
+<li>
+<button type="button" aria-pressed="{{ item.on }}" onClick="{{ item.pick }}" style="width:100%;min-height:64px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;text-align:left;color:#151A2D;background:#FFFFFF;border:1.5px solid {{ item.border }}">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600;line-height:1.2">{{ item.term }}</span>
+<span style="font-size:13px;color:#555B6E">{{ item.kind }}</span>
+</span>
+<span style="flex:none;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:{{ item.dueBg }}">{{ item.due }}</span>
+</button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+<div style="flex:1 1 420px;min-width:0">
+<sc-if value="{{ showSentence }}" hint-placeholder-val="{{ true }}">
+<section style="box-sizing:border-box;background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<span style="font-size:14px;color:#555B6E">Sentence from {{ sd.src }} · {{ sd.dueLower }}</span>
+<h2 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:500;line-height:1.45">{{ sd.full }}</h2>
+<div style="background:#F5F6F8;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">What it does in the argument</span>
+<span style="font-size:15px;line-height:1.5">{{ sd.job }}</span>
+</div>
+<div style="background:#F5F6F8;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">Your version</span>
+<span style="font-size:15px;line-height:1.5">{{ sd.own }}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="Sentence.dc.html" style="min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:12px;background:#151A2D;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none">Work on it again</a>
+<button type="button" style="min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:15px;font-weight:600">I understand this now</button>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ showWord }}" hint-placeholder-val="{{ false }}">
+<section style="box-sizing:border-box;background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:600;line-height:1.1">{{ wd.term }}</h2>
+<span style="font-size:14px;color:#555B6E">{{ wd.kind }} · {{ wd.dueLower }}</span>
+</div>
+<div style="background:#F5F6F8;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">What it does</span>
+<span style="font-size:15px;line-height:1.5">{{ wd.note }}</span>
+</div>
+<h3 style="margin:0;font-size:14px;font-weight:700">In sentences you have read</h3>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ lines }}" as="ln" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="display:grid;grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr);column-gap:6px;font-size:15px;line-height:28px;white-space:nowrap">
+<span style="display:flex;justify-content:flex-end;overflow:hidden;color:#555B6E">{{ ln.l }}</span>
+<span style="font-weight:700;background:#FBE6A9;border-radius:4px;padding:0 5px">{{ ln.k }}</span>
+<span style="overflow:hidden;text-overflow:ellipsis;color:#555B6E">{{ ln.r }}</span>
+</div>
+<span style="font-size:12px;color:#555B6E;text-align:center">{{ ln.src }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="Practice.dc.html" style="min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:12px;background:#151A2D;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none">Write with this now</a>
+<button type="button" style="min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:15px;font-weight:600">I know this now</button>
+</div>
+</section>
+</sc-if>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { view: 'sentence', filter: 'all', sel: 's:s2', open: { s2: true }, q: '' };
+}
+renderVals() {
+const st = this.state;
+const roofs = 'Green roofs and urban heat';
+const trust = 'Trust in public institutions';
+const housing = 'Housing supply and affordability';
+const words = [
+{ term: 'mitigate', s: 's2', type: 'word', kind: 'Academic word · verb', due: 'Review today',
+note: 'Means to make a problem less severe, not to remove it. Writers choose it when a solution is only partial.',
+lines: [
+{ l: 'green roofs may', k: 'mitigate', r: 'peak summer temperatures', src: roofs },
+{ l: 'policies designed to', k: 'mitigate', r: 'the risk of displacement', src: housing },
+{ l: 'few councils acted to', k: 'mitigate', r: 'public distrust', src: trust } ] },
+{ term: 'magnitude', s: 's2', type: 'word', kind: 'Academic word · noun', due: 'In 3 days',
+note: 'The size of an effect or change. More precise than “size” when you report results.',
+lines: [
+{ l: 'although the', k: 'magnitude', r: 'of this effect appears to', src: roofs },
+{ l: 'the', k: 'magnitude', r: 'of the shortfall varies by region', src: housing } ] },
+{ term: 'it could be argued that', s: 's4', type: 'stance', kind: 'Stance · softens a claim', due: 'Review today',
+note: 'Puts a view forward without fully committing to it. Ask who is arguing, and whether the writer agrees. In your own writing, name who argues it where you can.',
+lines: [
+{ l: 'However,', k: 'it could be argued that', r: 'such interventions benefit', src: roofs },
+{ l: 'In this light,', k: 'it could be argued that', r: 'transparency is not enough', src: trust } ] },
+{ term: 'disproportionately', s: 's4', type: 'word', kind: 'Academic word · adverb', due: 'In 6 days',
+note: 'More, or less, than is fair in relation to something else. Often used when a writer is pointing to inequality.',
+lines: [
+{ l: 'wealthier neighbourhoods', k: 'disproportionately', r: '', src: roofs },
+{ l: 'rent rises fall', k: 'disproportionately', r: 'on younger tenants', src: housing } ] },
+{ term: 'the installation of', s: 's3', type: 'grammar', kind: 'Grammar · an action turned into a noun', due: 'Tomorrow',
+note: 'Turns “someone installs vegetation” into a thing the sentence can discuss. It packs more information into the subject.',
+lines: [
+{ l: '', k: 'The installation of', r: 'vegetation across dense districts', src: roofs } ] },
+{ term: 'has been associated with', s: 's3', type: 'grammar', kind: 'Grammar · passive, no doer named', due: 'In 6 days',
+note: 'Reports a link without saying one thing causes the other, and without naming who found it. Notice how careful that is.',
+lines: [
+{ l: 'dense districts', k: 'has been associated with', r: 'cooler nights', src: roofs },
+{ l: 'Low turnout', k: 'has been associated with', r: 'weak local trust', src: trust } ] },
+{ term: 'urban heat islands', s: 's1', type: 'subject', kind: 'Subject term · Climate and Cities', due: 'In 3 days',
+note: 'A key idea in your field: built-up areas that stay warmer than the land around them. Use the full term; do not reword it.',
+lines: [
+{ l: '', k: 'Urban heat islands', r: 'are widely regarded as a growing risk', src: roofs },
+{ l: 'the effect of', k: 'urban heat islands', r: 'on night-time mortality', src: roofs } ] }
+];
+const sentences = [
+{ id: 's2', short: 'Recent studies suggest that green roofs may mitigate…', full: 'Recent studies suggest that green roofs may mitigate peak summer temperatures, although the magnitude of this effect appears to depend on local climate.', job: 'Gives the main finding, then limits it.', own: 'New studies suggest that green roofs may reduce summer heat, but how much depends on the climate.', due: 'Review today' },
+{ id: 's4', short: 'However, it could be argued that such interventions…', full: 'However, it could be argued that such interventions benefit wealthier neighbourhoods disproportionately.', job: 'Raises a counter-argument.', own: 'But some people say these projects help rich areas more than is fair.', due: 'Review today' },
+{ id: 's3', short: 'The installation of vegetation across dense districts…', full: 'The installation of vegetation across dense districts has been associated with cooler nights.', job: 'Adds supporting evidence without claiming the plants are the cause.', own: 'Where plants were added in crowded areas, the nights were cooler.', due: 'Tomorrow' },
+{ id: 's1', short: 'Urban heat islands are widely regarded as a growing risk…', full: 'Urban heat islands are widely regarded as a growing risk to public health.', job: 'Sets up the problem by reporting a common view.', own: 'Most experts see hotter cities as a growing danger to health.', due: 'In 3 days' }
+];
+const q = st.q.trim().toLowerCase();
+const dueLower = (d) => (d === 'Review today' ? 'review today' : 'next review ' + d.toLowerCase());
+const wordRow = (w) => ({
+term: w.term,
+kind: w.kind,
+due: w.due,
+on: st.sel === 'w:' + w.term,
+border: st.sel === 'w:' + w.term ? '#151A2D' : '#E1E4EA',
+dueBg: w.due === 'Review today' ? '#FBE6A9' : '#ECEEF2',
+pick: () => this.setState({ sel: 'w:' + w.term })
+});
+const groups = sentences
+.filter((s) => !q || s.full.toLowerCase().includes(q) || words.some((w) => w.s === s.id && w.term.toLowerCase().includes(q)))
+.map((s) => {
+const mine = words.filter((w) => w.s === s.id);
+const open = !!st.open[s.id];
+const on = st.sel === 's:' + s.id;
+return {
+short: s.short,
+meta: roofs + ' · ' + mine.length + (mine.length === 1 ? ' word' : ' words') + ' · ' + dueLower(s.due),
+on,
+border: on ? '#151A2D' : '#E1E4EA',
+pick: () => this.setState({ sel: 's:' + s.id, open: { ...st.open, [s.id]: true } }),
+open,
+chevron: open ? 'rotate(180deg)' : 'none',
+toggleLabel: (open ? 'Hide' : 'Show') + ' the words from this sentence',
+toggle: () => this.setState({ open: { ...st.open, [s.id]: !open } }),
+items: mine.map(wordRow)
+};
+});
+const items = words
+.filter((w) => (st.filter === 'all' || w.type === st.filter) && (!q || w.term.toLowerCase().includes(q)))
+.map(wordRow);
+const pill = (on) => ({ bg: on ? '#151A2D' : '#FFFFFF', border: on ? '#151A2D' : '#C5CAD6', color: on ? '#FFFFFF' : '#151A2D' });
+const views = [{ id: 'sentence', label: 'By sentence' }, { id: 'flat', label: 'All words and phrases' }].map((v) => {
+const on = v.id === st.view;
+return { label: v.label, on, ...pill(on), pick: () => this.setState({ view: v.id }) };
+});
+const filters = st.view !== 'flat' ? [] : [
+{ id: 'all', label: 'Every kind' },
+{ id: 'word', label: 'Academic words' },
+{ id: 'subject', label: 'Subject terms' },
+{ id: 'grammar', label: 'Grammar' },
+{ id: 'stance', label: 'Stance' }
+].map((f) => {
+const on = f.id === st.filter;
+return { label: f.label, on, bg: on ? '#ECEEF2' : '#FFFFFF', border: on ? '#151A2D' : '#C5CAD6', pick: () => this.setState({ filter: f.id }) };
+});
+const isS = st.sel.slice(0, 2) === 's:';
+const s0 = sentences.find((s) => 's:' + s.id === st.sel) || sentences[0];
+const w0 = words.find((w) => 'w:' + w.term === st.sel) || words[0];
+return {
+q: st.q,
+onQ: (e) => this.setState({ q: e.target.value }),
+views, filters, groups, items,
+bySentence: st.view === 'sentence',
+flat: st.view === 'flat',
+showSentence: isS,
+showWord: !isS,
+sd: { full: s0.full, job: s0.job, own: s0.own, src: roofs, dueLower: dueLower(s0.due) },
+wd: { term: w0.term, kind: w0.kind, note: w0.note, dueLower: dueLower(w0.due) },
+lines: w0.lines
+};
+}
+}
+</script>
+</body>
+</html>

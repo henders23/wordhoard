@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordhoard: word view with suggestions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3443B8}a:hover{color:#232F8A}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100vh;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#151A2D">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 40px;background:#FFFFFF;border-bottom:1px solid #E1E4EA">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#151A2D;text-decoration:none">Wordhoard</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Home</a>
+<a href="Practice.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Practice</a>
+<a href="Hoard.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Saved</a>
+</nav>
+</header>
+<main style="flex:1;width:100%;max-width:1280px;margin:0 auto;min-width:0;box-sizing:border-box;padding:28px 40px 40px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-0.01em">Green roofs and urban heat</h1>
+<span style="font-size:14px;color:#555B6E">Climate and Cities · Discussion · section 4 of 4 · 842 words</span>
+</div>
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Back to your library</a>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<div style="flex:2 1 500px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<article style="background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:32px 56px 40px;display:flex;flex-direction:column;gap:20px;font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.7">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-bottom:12px;border-bottom:1px solid #E1E4EA;font-family:Inter,system-ui,sans-serif">
+<p style="margin:0;flex:1 1 320px;font-size:14px;line-height:1.5;color:#555B6E"><span style="font-weight:600;color:#151A2D">Reading question, suggested by Wordhoard:</span> how sure are the writers that green roofs cool cities?</p>
+<button type="button" style="min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Write your own</button>
+</div>
+<sc-if value="{{ sentMode }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p style="margin:0"><a href="#selected" onClick="{{ s.s1.pick }}" style="color:#151A2D;text-decoration:none;border-radius:4px;padding:2px 1px;background:{{ s.s1.bg }};box-decoration-break:clone;-webkit-box-decoration-break:clone">Urban heat islands are widely regarded as a growing risk to public health.</a> <a href="#selected" onClick="{{ s.s2.pick }}" style="color:#151A2D;text-decoration:none;border-radius:4px;padding:2px 1px;background:{{ s.s2.bg }};box-decoration-break:clone;-webkit-box-decoration-break:clone">Recent studies suggest that green roofs may mitigate peak summer temperatures, although the magnitude of this effect appears to depend on local climate.</a></p>
+<p style="margin:0"><a href="#selected" onClick="{{ s.s3.pick }}" style="color:#151A2D;text-decoration:none;border-radius:4px;padding:2px 1px;background:{{ s.s3.bg }};box-decoration-break:clone;-webkit-box-decoration-break:clone">The installation of vegetation across dense districts has been associated with cooler nights.</a> <a href="#selected" onClick="{{ s.s4.pick }}" style="color:#151A2D;text-decoration:none;border-radius:4px;padding:2px 1px;background:{{ s.s4.bg }};box-decoration-break:clone;-webkit-box-decoration-break:clone">However, it could be argued that such interventions benefit wealthier neighbourhoods disproportionately.</a></p>
+<p style="margin:0"><a href="#selected" onClick="{{ s.s5.pick }}" style="color:#151A2D;text-decoration:none;border-radius:4px;padding:2px 1px;background:{{ s.s5.bg }};box-decoration-break:clone;-webkit-box-decoration-break:clone">Cooling policy cannot be evaluated on temperature alone.</a> <a href="#selected" onClick="{{ s.s6.pick }}" style="color:#151A2D;text-decoration:none;border-radius:4px;padding:2px 1px;background:{{ s.s6.bg }};box-decoration-break:clone;-webkit-box-decoration-break:clone">A more equitable approach would allocate funding according to exposure rather than property value.</a></p>
+</div>
+</sc-if>
+<sc-if value="{{ wordMode }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p style="margin:0"><a href="#selected" onClick="{{ t.heat.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.heat.bg }};box-shadow:{{ t.heat.ring }};text-decoration-line:{{ t.heat.line }};text-decoration-style:{{ t.heat.style }};text-decoration-color:{{ t.heat.col }};text-decoration-thickness:2px;text-underline-offset:5px">Urban heat islands</a> are <a href="#selected" onClick="{{ t.regarded.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.regarded.bg }};box-shadow:{{ t.regarded.ring }};text-decoration-line:{{ t.regarded.line }};text-decoration-style:{{ t.regarded.style }};text-decoration-color:{{ t.regarded.col }};text-decoration-thickness:2px;text-underline-offset:5px">widely regarded as</a> a growing risk to public health. Recent studies <a href="#selected" onClick="{{ t.suggest.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.suggest.bg }};box-shadow:{{ t.suggest.ring }};text-decoration-line:{{ t.suggest.line }};text-decoration-style:{{ t.suggest.style }};text-decoration-color:{{ t.suggest.col }};text-decoration-thickness:2px;text-underline-offset:5px">suggest</a> that <a href="#selected" onClick="{{ t.roofs.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.roofs.bg }};box-shadow:{{ t.roofs.ring }};text-decoration-line:{{ t.roofs.line }};text-decoration-style:{{ t.roofs.style }};text-decoration-color:{{ t.roofs.col }};text-decoration-thickness:2px;text-underline-offset:5px">green roofs</a> <a href="#selected" onClick="{{ t.may.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.may.bg }};box-shadow:{{ t.may.ring }};text-decoration-line:{{ t.may.line }};text-decoration-style:{{ t.may.style }};text-decoration-color:{{ t.may.col }};text-decoration-thickness:2px;text-underline-offset:5px">may</a> <a href="#selected" onClick="{{ t.mitigate.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.mitigate.bg }};box-shadow:{{ t.mitigate.ring }};text-decoration-line:{{ t.mitigate.line }};text-decoration-style:{{ t.mitigate.style }};text-decoration-color:{{ t.mitigate.col }};text-decoration-thickness:2px;text-underline-offset:5px">mitigate</a> peak summer temperatures, <a href="#selected" onClick="{{ t.although.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.although.bg }};box-shadow:{{ t.although.ring }};text-decoration-line:{{ t.although.line }};text-decoration-style:{{ t.although.style }};text-decoration-color:{{ t.although.col }};text-decoration-thickness:2px;text-underline-offset:5px">although</a> the <a href="#selected" onClick="{{ t.magnitude.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.magnitude.bg }};box-shadow:{{ t.magnitude.ring }};text-decoration-line:{{ t.magnitude.line }};text-decoration-style:{{ t.magnitude.style }};text-decoration-color:{{ t.magnitude.col }};text-decoration-thickness:2px;text-underline-offset:5px">magnitude</a> of this effect <a href="#selected" onClick="{{ t.appears.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.appears.bg }};box-shadow:{{ t.appears.ring }};text-decoration-line:{{ t.appears.line }};text-decoration-style:{{ t.appears.style }};text-decoration-color:{{ t.appears.col }};text-decoration-thickness:2px;text-underline-offset:5px">appears to</a> depend on local climate.</p>
+<p style="margin:0"><a href="#selected" onClick="{{ t.installation.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.installation.bg }};box-shadow:{{ t.installation.ring }};text-decoration-line:{{ t.installation.line }};text-decoration-style:{{ t.installation.style }};text-decoration-color:{{ t.installation.col }};text-decoration-thickness:2px;text-underline-offset:5px">The installation of</a> vegetation across <a href="#selected" onClick="{{ t.districts.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.districts.bg }};box-shadow:{{ t.districts.ring }};text-decoration-line:{{ t.districts.line }};text-decoration-style:{{ t.districts.style }};text-decoration-color:{{ t.districts.col }};text-decoration-thickness:2px;text-underline-offset:5px">dense districts</a> <a href="#selected" onClick="{{ t.associated.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.associated.bg }};box-shadow:{{ t.associated.ring }};text-decoration-line:{{ t.associated.line }};text-decoration-style:{{ t.associated.style }};text-decoration-color:{{ t.associated.col }};text-decoration-thickness:2px;text-underline-offset:5px">has been associated with</a> cooler nights. <a href="#selected" onClick="{{ t.however.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.however.bg }};box-shadow:{{ t.however.ring }};text-decoration-line:{{ t.however.line }};text-decoration-style:{{ t.however.style }};text-decoration-color:{{ t.however.col }};text-decoration-thickness:2px;text-underline-offset:5px">However</a>, <a href="#selected" onClick="{{ t.argued.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.argued.bg }};box-shadow:{{ t.argued.ring }};text-decoration-line:{{ t.argued.line }};text-decoration-style:{{ t.argued.style }};text-decoration-color:{{ t.argued.col }};text-decoration-thickness:2px;text-underline-offset:5px">it could be argued that</a> such <a href="#selected" onClick="{{ t.interventions.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.interventions.bg }};box-shadow:{{ t.interventions.ring }};text-decoration-line:{{ t.interventions.line }};text-decoration-style:{{ t.interventions.style }};text-decoration-color:{{ t.interventions.col }};text-decoration-thickness:2px;text-underline-offset:5px">interventions</a> benefit wealthier neighbourhoods <a href="#selected" onClick="{{ t.disproportionately.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.disproportionately.bg }};box-shadow:{{ t.disproportionately.ring }};text-decoration-line:{{ t.disproportionately.line }};text-decoration-style:{{ t.disproportionately.style }};text-decoration-color:{{ t.disproportionately.col }};text-decoration-thickness:2px;text-underline-offset:5px">disproportionately</a>.</p>
+<p style="margin:0">Cooling policy <a href="#selected" onClick="{{ t.evaluated.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.evaluated.bg }};box-shadow:{{ t.evaluated.ring }};text-decoration-line:{{ t.evaluated.line }};text-decoration-style:{{ t.evaluated.style }};text-decoration-color:{{ t.evaluated.col }};text-decoration-thickness:2px;text-underline-offset:5px">cannot be evaluated</a> on temperature alone. A more <a href="#selected" onClick="{{ t.equitable.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.equitable.bg }};box-shadow:{{ t.equitable.ring }};text-decoration-line:{{ t.equitable.line }};text-decoration-style:{{ t.equitable.style }};text-decoration-color:{{ t.equitable.col }};text-decoration-thickness:2px;text-underline-offset:5px">equitable</a> approach would <a href="#selected" onClick="{{ t.allocate.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.allocate.bg }};box-shadow:{{ t.allocate.ring }};text-decoration-line:{{ t.allocate.line }};text-decoration-style:{{ t.allocate.style }};text-decoration-color:{{ t.allocate.col }};text-decoration-thickness:2px;text-underline-offset:5px">allocate</a> funding according to exposure <a href="#selected" onClick="{{ t.rather.pick }}" style="color:#151A2D;border-radius:4px;padding:1px 3px;background:{{ t.rather.bg }};box-shadow:{{ t.rather.ring }};text-decoration-line:{{ t.rather.line }};text-decoration-style:{{ t.rather.style }};text-decoration-color:{{ t.rather.col }};text-decoration-thickness:2px;text-underline-offset:5px">rather than</a> property value.</p>
+</div>
+</sc-if>
+</article>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#555B6E">{{ hint }}</p>
+<div style="background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+<label for="answer" style="font-size:15px;font-weight:700">After reading: how sure are the writers, and what tells you?</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<input id="answer" type="text" placeholder="One sentence is enough" style="flex:1 1 280px;min-height:44px;box-sizing:border-box;padding:0 14px;border:1.5px solid #8B92A5;border-radius:10px;font-family:inherit;font-size:15px;color:#151A2D">
+<button type="button" style="min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">Save answer</button>
+</div>
+</div>
+<nav aria-label="Sections of this text" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+<button type="button" style="min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #C5CAD6;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">Previous: Methods</button>
+<span style="font-size:14px;color:#555B6E">Section 4 of 4</span>
+<a href="Upload.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;border:1px solid #C5CAD6;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600;text-decoration:none">Choose another section</a>
+</nav>
+</div>
+<section style="flex:1 1 250px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px">
+<div role="group" aria-label="What a click selects" style="display:flex;align-items:center;gap:8px">
+<span style="font-size:14px;color:#555B6E">Select a</span>
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}" style="flex:1;min-height:44px;border-radius:10px;font-size:14px;font-weight:600;background:{{ m.bg }};border:1.5px solid {{ m.border }};color:{{ m.color }}">{{ m.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ sentMode }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div id="selected" style="background:#F5F6F8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">Selected sentence</span>
+<span style="font-family:Newsreader,Georgia,serif;font-size:18px;font-weight:500;line-height:1.4">{{ cur.short }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<a href="Sentence.dc.html" style="flex:1 1 150px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#151A2D;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none">Work on this sentence</a>
+<button type="button" aria-pressed="{{ curMarked }}" onClick="{{ toggleMark }}" style="flex:1 1 90px;min-height:44px;border-radius:10px;border:1.5px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">{{ markLabel }}</button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="border-top:1px solid #E1E4EA">
+<button type="button" aria-expanded="{{ markedOpen }}" onClick="{{ toggleMarked }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:left;color:#151A2D">
+<span>{{ markedTitle }}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ markedChevron }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ markedOpen }}" hint-placeholder-val="{{ false }}">
+<ul style="list-style:none;margin:0;padding:0 0 8px;display:flex;flex-direction:column">
+<sc-for list="{{ markedItems }}" as="item" hint-placeholder-count="2">
+<li style="min-height:48px;display:flex;align-items:center;gap:10px;border-top:1px solid #ECEEF2">
+<span style="flex:1;min-width:0;font-family:Newsreader,Georgia,serif;font-size:16px;line-height:1.3">{{ item.short }}</span>
+<button type="button" onClick="{{ item.remove }}" style="flex:none;min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Remove</button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+<div style="border-top:1px solid #E1E4EA;border-bottom:1px solid #E1E4EA">
+<button type="button" aria-expanded="{{ sAiOn }}" disabled="{{ sAiDisabled }}" onClick="{{ toggleSAi }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:left;color:{{ sAiColor }}">
+<span>{{ sAiTitle }}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ sAiChevron }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ sAiOn }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px;padding-bottom:14px">
+<sc-for list="{{ dense }}" as="d" hint-placeholder-count="2">
+<button type="button" onClick="{{ d.pick }}" style="min-height:52px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 12px;border-radius:10px;border:1px solid #C5CAD6;background:#FFFFFF;color:#151A2D;text-align:left">
+<span style="font-size:14px;font-weight:600">{{ d.label }}</span>
+<span style="font-size:13px;color:#555B6E">{{ d.reason }}</span>
+</button>
+</sc-for>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#555B6E">AI suggestions can be wrong.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ wordMode }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div id="selected" style="background:#F5F6F8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">Selected in the text</span>
+<span style="font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;line-height:1.15">{{ sel.term }}</span>
+<span style="font-size:13px;color:#555B6E">{{ sel.kind }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
+<a href="Word.dc.html" style="flex:1 1 120px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#151A2D;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none">Explore it</a>
+<button type="button" aria-pressed="{{ selSaved }}" onClick="{{ toggleSel }}" style="flex:1 1 90px;min-height:44px;border-radius:10px;border:1.5px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">{{ selLabel }}</button>
+</div>
+<button type="button" aria-expanded="{{ exOn }}" onClick="{{ toggleEx }}" style="align-self:flex-start;min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">{{ exLabel }}</button>
+<sc-if value="{{ exOn }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid #E1E4EA">
+<div style="display:flex;flex-direction:column;gap:3px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">In plain words</span>
+<span style="font-size:14px;line-height:1.5">{{ sel.plain }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">What it does in the argument</span>
+<span style="font-size:14px;line-height:1.5">{{ sel.job }}</span>
+</div>
+<span style="font-size:12px;line-height:1.4;color:#555B6E">AI explanation. Check it against the text.</span>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="border-top:1px solid #E1E4EA">
+<button type="button" aria-expanded="{{ savedOpen }}" onClick="{{ toggleSaved }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:left;color:#151A2D">
+<span>{{ savedTitle }}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ savedChevron }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ savedOpen }}" hint-placeholder-val="{{ false }}">
+<ul style="list-style:none;margin:0;padding:0 0 8px;display:flex;flex-direction:column">
+<sc-for list="{{ savedItems }}" as="item" hint-placeholder-count="4">
+<li style="min-height:48px;display:flex;align-items:center;gap:10px;border-top:1px solid #ECEEF2">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:17px;font-weight:600;line-height:1.2">{{ item.term }}</span>
+<span style="font-size:13px;color:#555B6E">{{ item.kind }}</span>
+</span>
+<button type="button" onClick="{{ item.remove }}" style="flex:none;min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Remove</button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+<div style="border-top:1px solid #E1E4EA;border-bottom:1px solid #E1E4EA">
+<button type="button" aria-expanded="{{ aiOn }}" disabled="{{ cmpDisabled }}" onClick="{{ toggleAi }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:left;color:{{ cmpColor }}">
+<span>{{ aiTitle }}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ aiChevron }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ aiOn }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding-bottom:14px">
+<div role="group" aria-label="Suggestion layers" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<sc-for list="{{ layers }}" as="l" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ l.on }}" onClick="{{ l.toggle }}" style="min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:6px 10px;border-radius:10px;text-align:left;background:{{ l.bg }};border:1.5px solid {{ l.border }};color:{{ l.color }}">
+<span style="display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600"><span aria-hidden="true" style="flex:none;width:16px;height:{{ l.mh }};border-radius:{{ l.mr }};background:{{ l.mbg }};border-top:{{ l.mb }}"></span>{{ l.label }}</span>
+<span style="font-size:12px;line-height:1.3">{{ l.gloss }}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#555B6E">AI suggestions can be wrong. Select one in the text to save it.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<a href="Practice.dc.html" style="min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#151A2D;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none">Practise what you marked and saved</a>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMode":{"editor":"enum","options":["sentence","word"],"default":"word"},"suggestionsOn":{"editor":"boolean","default":true},"explainOpen":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { mode: undefined, ai: undefined, ex: undefined, savedOpen: false, sel: 'mitigate', layers: { word: true, subject: true, grammar: true, linking: true, stance: true }, saved: { magnitude: true, installation: true, argued: true, districts: true }, selS: 's2', marked: { s2: true, s4: true }, markedOpen: false, sAi: false };
+}
+renderVals() {
+const st = this.state;
+const mode = st.mode === undefined ? (this.props.startMode ?? 'sentence') : st.mode;
+const ai = st.ai === undefined ? (this.props.suggestionsOn ?? false) : st.ai;
+const ex = st.ex === undefined ? (this.props.explainOpen ?? false) : st.ex;
+const kinds = {
+word: { label: 'Academic words', gloss: 'common across subjects', mh: '14px', mr: '4px', mbg: '#F2C94C', mb: '0 solid transparent', bg: '#FBE6A9', line: 'none', style: 'solid', col: 'transparent' },
+subject: { label: 'Subject terms', gloss: 'language of your field', mh: '0', mr: '0', mbg: 'transparent', mb: '5px double #0F6E63', bg: 'transparent', line: 'underline', style: 'double', col: '#0F6E63' },
+grammar: { label: 'Grammar', gloss: 'how sentences are built', mh: '0', mr: '0', mbg: 'transparent', mb: '3px solid #3443B8', bg: 'transparent', line: 'underline', style: 'solid', col: '#3443B8' },
+linking: { label: 'Linking', gloss: 'how ideas connect', mh: '0', mr: '0', mbg: 'transparent', mb: '3px dotted #9A4A00', bg: 'transparent', line: 'underline', style: 'dotted', col: '#9A4A00' },
+stance: { label: 'Stance', gloss: 'how sure the writer is', mh: '0', mr: '0', mbg: 'transparent', mb: '3px dashed #A21D5B', bg: 'transparent', line: 'underline', style: 'dashed', col: '#A21D5B' }
+};
+const sentences = {
+1: { short: 'Urban heat islands are widely regarded as a growing risk…', plain: 'Most experts think that cities being hotter than the land around them is an increasing danger to health.', job: 'Sets up the problem by reporting a common view.' },
+2: { short: 'Recent studies suggest that green roofs may mitigate…', plain: 'New research points to planted roofs possibly lowering the hottest summer temperatures. How much seems to depend on the local climate.', job: 'Gives the main finding, then limits it.' },
+3: { short: 'The installation of vegetation across dense districts…', plain: 'Where plants have been added in crowded areas, nights have tended to be cooler.', job: 'Adds supporting evidence without claiming the plants are the cause.' },
+4: { short: 'However, it could be argued that such interventions…', plain: 'But some would say these projects help richer areas more than is fair.', job: 'Raises a counter-argument.' },
+5: { short: 'Cooling policy cannot be evaluated on temperature alone.', plain: 'You cannot judge a cooling policy only by how far it lowers the temperature.', job: 'States the writers’ own position, with no softening.' },
+6: { short: 'A more equitable approach would allocate funding…', plain: 'A fairer plan would give money to the places most exposed to heat, not to places with expensive property.', job: 'Recommends what should change.' }
+};
+const soft = 'Stance · softens the claim';
+const rows = [
+{ id: 'heat', s: 1, term: 'urban heat islands', type: 'subject', kind: 'Subject term · key idea in your field' },
+{ id: 'regarded', s: 1, term: 'widely regarded as', type: 'stance', kind: 'Stance · reports a common view' },
+{ id: 'suggest', s: 2, term: 'suggest', type: 'stance', kind: soft },
+{ id: 'roofs', s: 2, term: 'green roofs', type: 'subject', kind: 'Subject term · key idea in your field' },
+{ id: 'may', s: 2, term: 'may', type: 'stance', kind: soft },
+{ id: 'mitigate', s: 2, term: 'mitigate', type: 'word', kind: 'Academic word · verb' },
+{ id: 'although', s: 2, term: 'although', type: 'linking', kind: 'Linking · limits what came before' },
+{ id: 'magnitude', s: 2, term: 'magnitude', type: 'word', kind: 'Academic word · noun' },
+{ id: 'appears', s: 2, term: 'appears to', type: 'stance', kind: soft },
+{ id: 'installation', s: 3, term: 'the installation of', type: 'grammar', kind: 'Grammar · an action turned into a noun' },
+{ id: 'districts', s: 3, term: 'dense districts', type: 'own', kind: 'Your own selection' },
+{ id: 'associated', s: 3, term: 'has been associated with', type: 'grammar', kind: 'Grammar · passive, no doer named' },
+{ id: 'however', s: 4, term: 'However', type: 'linking', kind: 'Linking · turns to an opposing point' },
+{ id: 'argued', s: 4, term: 'it could be argued that', type: 'stance', kind: soft },
+{ id: 'interventions', s: 4, term: 'interventions', type: 'word', kind: 'Academic word · noun' },
+{ id: 'disproportionately', s: 4, term: 'disproportionately', type: 'word', kind: 'Academic word · adverb' },
+{ id: 'evaluated', s: 5, term: 'cannot be evaluated', type: 'grammar', kind: 'Grammar · passive, no doer named' },
+{ id: 'equitable', s: 6, term: 'equitable', type: 'word', kind: 'Academic word · adjective' },
+{ id: 'allocate', s: 6, term: 'allocate', type: 'word', kind: 'Academic word · verb' },
+{ id: 'rather', s: 6, term: 'rather than', type: 'linking', kind: 'Linking · sets one option against another' }
+];
+const t = {};
+rows.forEach((r) => {
+const k = kinds[r.type];
+const shown = !!k && ai && st.layers[r.type];
+t[r.id] = {
+bg: st.sel === r.id ? '#C9D3FF' : shown ? k.bg : 'transparent',
+line: shown ? k.line : 'none',
+style: shown ? k.style : 'solid',
+col: shown ? k.col : 'transparent',
+ring: st.saved[r.id] ? '0 0 0 1.5px #151A2D' : 'none',
+pick: () => this.setState({ sel: r.id })
+};
+});
+const savedItems = rows.filter((r) => st.saved[r.id]).map((r) => ({
+term: r.term,
+kind: r.kind,
+remove: () => this.setState({ saved: { ...st.saved, [r.id]: false } })
+}));
+const layers = Object.keys(kinds).map((id) => {
+const on = st.layers[id];
+const k = kinds[id];
+return {
+label: k.label, gloss: k.gloss, on,
+mh: k.mh, mr: k.mr, mbg: k.mbg, mb: k.mb,
+bg: on ? '#FFFFFF' : 'transparent',
+border: on ? '#151A2D' : '#C5CAD6',
+color: on ? '#151A2D' : '#555B6E',
+toggle: () => this.setState({ layers: { ...st.layers, [id]: !on } })
+};
+});
+const sel = rows.find((r) => r.id === st.sel);
+const selSaved = !!st.saved[sel.id];
+const count = savedItems.length;
+const can = count >= 3;
+const ids = ['s1', 's2', 's3', 's4', 's5', 's6'];
+const s = {};
+ids.forEach((id) => {
+s[id] = {
+bg: st.selS === id ? '#C9D3FF' : st.marked[id] ? '#FBE6A9' : 'transparent',
+pick: () => this.setState({ selS: id })
+};
+});
+const curN = Number(st.selS.slice(1));
+const curMarked = !!st.marked[st.selS];
+const markedItems = ids.filter((id) => st.marked[id]).map((id) => ({
+short: sentences[Number(id.slice(1))].short,
+remove: () => this.setState({ marked: { ...st.marked, [id]: false } })
+}));
+const sCan = markedItems.length >= 1;
+const modes = [{ id: 'sentence', label: 'Sentence' }, { id: 'word', label: 'Word or phrase' }].map((m) => {
+const on = m.id === mode;
+return { label: m.label, on, bg: on ? '#151A2D' : '#FFFFFF', border: on ? '#151A2D' : '#C5CAD6', color: on ? '#FFFFFF' : '#151A2D', pick: () => this.setState({ mode: m.id }) };
+});
+return {
+t, s, savedItems, layers, modes,
+sentMode: mode === 'sentence',
+wordMode: mode === 'word',
+hint: mode === 'sentence'
+? 'Click any sentence you had to read twice. Gold shows the ones you have marked; blue is your current selection.'
+: 'Click any word or phrase. An outline shows what you have saved; blue is your current selection.',
+cur: { short: sentences[curN].short },
+curMarked,
+markLabel: curMarked ? 'Marked' : 'Mark it',
+toggleMark: () => this.setState({ marked: { ...st.marked, [st.selS]: !curMarked } }),
+markedOpen: st.markedOpen,
+toggleMarked: () => this.setState({ markedOpen: !st.markedOpen }),
+markedTitle: 'Sentences you marked · ' + markedItems.length,
+markedChevron: st.markedOpen ? 'rotate(180deg)' : 'none',
+markedItems,
+sAiOn: st.sAi && sCan,
+sAiDisabled: !sCan,
+sAiColor: sCan ? '#151A2D' : '#555B6E',
+sAiTitle: !sCan ? 'Mark one of your own to see suggestions' : st.sAi ? 'Sentences Wordhoard finds dense' : 'Show suggestions',
+sAiChevron: st.sAi && sCan ? 'rotate(180deg)' : 'none',
+toggleSAi: () => this.setState({ sAi: !st.sAi }),
+dense: [
+{ label: 'Sentence 2', reason: 'Long, with a limit added at the end', pick: () => this.setState({ selS: 's2' }) },
+{ label: 'Sentence 3', reason: 'An action turned into a noun, and no doer', pick: () => this.setState({ selS: 's3' }) }
+],
+sel: { term: sel.term, kind: sel.kind, plain: sentences[sel.s].plain, job: sentences[sel.s].job },
+selSaved,
+selLabel: selSaved ? 'Saved' : 'Save',
+toggleSel: () => this.setState({ saved: { ...st.saved, [sel.id]: !selSaved } }),
+exOn: ex,
+exLabel: ex ? 'Hide the explanation' : 'Explain the sentence',
+toggleEx: () => this.setState({ ex: !ex }),
+savedOpen: st.savedOpen,
+toggleSaved: () => this.setState({ savedOpen: !st.savedOpen }),
+savedTitle: 'Saved from this text · ' + count,
+savedChevron: st.savedOpen ? 'rotate(180deg)' : 'none',
+aiTitle: !can ? 'Save 3 of your own to see suggestions' : ai ? 'Suggestions from Wordhoard' : 'Show suggestions',
+aiChevron: ai ? 'rotate(180deg)' : 'none',
+aiOn: ai,
+toggleAi: () => this.setState({ ai: !ai }),
+cmpDisabled: !can,
+cmpColor: can ? '#151A2D' : '#555B6E'
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordhoard: work on a sentence</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3443B8}a:hover{color:#232F8A}
+button,textarea{font-family:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100vh;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#151A2D">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 40px;background:#FFFFFF;border-bottom:1px solid #E1E4EA">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#151A2D;text-decoration:none">Wordhoard</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Home</a>
+<a href="Practice.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Practice</a>
+<a href="Hoard.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Saved</a>
+</nav>
+</header>
+<main style="flex:1;width:100%;max-width:1280px;margin:0 auto;min-width:0;box-sizing:border-box;padding:28px 40px 40px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-0.01em">Work on a sentence</h1>
+<span style="font-size:14px;color:#555B6E">Green roofs and urban heat · Discussion · sentence 2 of 6</span>
+</div>
+<a href="Read.dc.html" style="min-height:44px;display:inline-flex;align-items:center;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Back to the text</a>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<div style="flex:2 1 500px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<section style="background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:15px;font-weight:700">{{ partsTitle }}</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ parts }}" as="p" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 18px;border-radius:12px;text-align:left;color:#151A2D;background:{{ p.bg }};border:1.5px solid {{ p.border }};opacity:{{ p.opacity }}">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">{{ p.label }}</span>
+<span style="font-family:Newsreader,Georgia,serif;font-size:24px;line-height:1.4">{{ p.text }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ unpacked }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0;font-size:14px;line-height:1.5;color:#555B6E"><span style="font-weight:600;color:#151A2D">“this effect”</span> points back to green roofs lowering peak summer temperatures.</p>
+</sc-if>
+</section>
+<section style="background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:24px 32px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">Where it sits in the text</h2>
+<p style="margin:0;font-family:Newsreader,Georgia,serif;font-size:18px;line-height:1.6;color:#555B6E">Urban heat islands are widely regarded as a growing risk to public health. <span style="color:#151A2D;background:#C9D3FF;border-radius:4px;padding:2px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone">Recent studies suggest that green roofs may mitigate peak summer temperatures, although the magnitude of this effect appears to depend on local climate.</span></p>
+</section>
+</div>
+<section style="flex:1 1 250px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:8px 20px 20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;border-bottom:1px solid #E1E4EA">
+<div>
+<button type="button" aria-expanded="{{ o1 }}" onClick="{{ t1 }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;color:#151A2D;font-size:15px;font-weight:700;text-align:left">
+<span>{{ title1 }}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ c1 }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ o1 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:14px">
+<p style="margin:0;font-size:14px;line-height:1.5">{{ step1Text }}</p>
+<sc-if value="{{ unpacked }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-pressed="{{ coreOnly }}" onClick="{{ toggleCore }}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">{{ coreLabel }}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<div style="border-top:1px solid #E1E4EA">
+<button type="button" aria-expanded="{{ o2 }}" onClick="{{ t2 }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;color:#151A2D;font-size:15px;font-weight:700;text-align:left">
+<span>2 · Say it back</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ c2 }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ o2 }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding-bottom:14px">
+<label for="own" style="font-size:14px;line-height:1.5">Write the sentence in your own words.</label>
+<textarea id="own" rows="3" value="{{ text }}" onChange="{{ onText }}" style="box-sizing:border-box;width:100%;min-height:92px;padding:12px 14px;border:1.5px solid #8B92A5;border-radius:12px;font-size:15px;line-height:1.5;color:#151A2D;resize:vertical"></textarea>
+<button type="button" onClick="{{ check }}" style="align-self:flex-start;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid #151A2D;background:#151A2D;color:#FFFFFF;font-size:14px;font-weight:600">Check my version</button>
+<sc-if value="{{ checked }}" hint-placeholder-val="{{ true }}">
+<div role="status" style="padding:14px;border-radius:12px;background:#F5F6F8;display:flex;flex-direction:column;align-items:flex-start;gap:10px">
+<sc-for list="{{ feedback }}" as="f" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">{{ f.label }}</span>
+<span style="font-size:14px;line-height:1.5">{{ f.body }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ canModel }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ showModel }}" style="min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">I am stuck: show one way to say it</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<div style="border-top:1px solid #E1E4EA">
+<button type="button" aria-expanded="{{ o3 }}" onClick="{{ t3 }}" style="width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;color:#151A2D;font-size:15px;font-weight:700;text-align:left">
+<span>{{ title3 }}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ c3 }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ o3 }}" hint-placeholder-val="{{ false }}">
+<ul style="list-style:none;margin:0;padding:0 0 8px;display:flex;flex-direction:column">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="5">
+<li style="min-height:52px;display:flex;align-items:center;gap:8px;border-top:1px solid #ECEEF2">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+<span style="font-family:Newsreader,Georgia,serif;font-size:17px;font-weight:600;line-height:1.2">{{ item.term }}</span>
+<span style="font-size:13px;color:#555B6E">{{ item.kind }}</span>
+</span>
+<sc-if value="{{ item.explore }}" hint-placeholder-val="{{ false }}">
+<a href="Word.dc.html" style="flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px;color:#3443B8;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Explore</a>
+</sc-if>
+<button type="button" aria-pressed="{{ item.saved }}" onClick="{{ item.toggle }}" style="flex:none;min-height:44px;min-width:68px;padding:0 10px;border-radius:10px;border:1px solid #151A2D;font-size:13px;font-weight:600;background:{{ item.bg }};color:{{ item.color }}">{{ item.label }}</button>
+</li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+</div>
+<a href="Read.dc.html" style="min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#151A2D;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none">Next marked sentence</a>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startUnpacked":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":980}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.sample = 'New studies show that green roofs reduce summer heat, but it depends on the climate.';
+this.state = { pick: undefined, coreOnly: false, open: { 2: true }, text: this.sample, checked: true, model: false, saved: { mitigate: true } };
+}
+renderVals() {
+const st = this.state;
+const pick = st.pick === undefined ? ((this.props.startUnpacked ?? true) ? 'core' : null) : st.pick;
+const unpacked = pick === 'core';
+const defs = [
+{ id: 'source', label: 'Who says so', text: 'Recent studies suggest that', wrong: 'Not quite. That part tells you who makes the claim. Try another.' },
+{ id: 'core', label: 'Core claim', text: 'green roofs may mitigate peak summer temperatures,' },
+{ id: 'limit', label: 'Limit on the claim', text: 'although the magnitude of this effect appears to depend on local climate.', wrong: 'Not quite. That part says where the claim stops being true. Try another.' }
+];
+const parts = defs.map((d, i) => {
+const isCore = d.id === 'core';
+return {
+label: unpacked ? d.label : 'Part ' + (i + 1),
+text: d.text,
+on: pick === d.id,
+bg: unpacked && isCore ? '#FBE6A9' : pick === d.id ? '#FBE9F1' : '#F5F6F8',
+border: unpacked && isCore ? '#151A2D' : pick === d.id ? '#A21D5B' : '#E1E4EA',
+opacity: unpacked && st.coreOnly && !isCore ? '0.3' : '1',
+pick: () => this.setState({ pick: d.id })
+};
+});
+const wrong = defs.find((d) => d.id === pick && d.wrong);
+const isSample = st.text.trim() === this.sample;
+let feedback = [{ label: 'In the live app', body: 'Wordhoard compares your version with the original and points to one thing to check.' }];
+if (isSample) {
+feedback = [
+{ label: 'Meaning', body: 'The main idea is there: roofs, summer heat, climate.' },
+{ label: 'One thing to check', body: 'The writers say “suggest” and “may”. Does “show … reduce” keep their caution?' }
+];
+if (st.model) feedback.push({ label: 'One way to say it', body: 'Research suggests that planted roofs might lower peak summer heat, though how much seems to depend on the local climate.' });
+}
+const rows = [
+{ id: 'mitigate', term: 'mitigate', kind: 'Academic word · verb', explore: true },
+{ id: 'magnitude', term: 'magnitude', kind: 'Academic word · noun' },
+{ id: 'hedges', term: 'suggest … may', kind: 'Stance · softens the claim twice' },
+{ id: 'although', term: 'although', kind: 'Linking · limits what came before' },
+{ id: 'appears', term: 'appears to', kind: 'Stance · softens the claim' }
+];
+const items = rows.map((r) => {
+const saved = !!st.saved[r.id];
+return {
+term: r.term,
+kind: r.kind,
+explore: !!r.explore,
+saved,
+label: saved ? 'Saved' : 'Save',
+bg: saved ? '#151A2D' : '#FFFFFF',
+color: saved ? '#FFFFFF' : '#151A2D',
+toggle: () => this.setState({ saved: { ...st.saved, [r.id]: !saved } })
+};
+});
+const flip = (n) => () => this.setState({ open: { ...st.open, [n]: !st.open[n] } });
+const chev = (n) => (st.open[n] ? 'rotate(180deg)' : 'none');
+return {
+parts, items, unpacked,
+partsTitle: unpacked ? 'Your sentence, unpacked' : 'Click the part that holds the main claim',
+title1: unpacked ? '1 · Unpack it · done' : '1 · Unpack it',
+step1Text: unpacked
+? 'The middle part is the claim. The rest says who makes it and where it stops being true.'
+: wrong ? wrong.wrong : 'Click the part of the sentence that holds the main claim.',
+coreOnly: st.coreOnly,
+coreLabel: st.coreOnly ? 'Show the whole sentence' : 'Show only the core claim',
+toggleCore: () => this.setState({ coreOnly: !st.coreOnly }),
+title3: '3 · Save what made it hard · ' + rows.length,
+o1: !!st.open[1], o2: !!st.open[2], o3: !!st.open[3],
+t1: flip(1), t2: flip(2), t3: flip(3),
+c1: chev(1), c2: chev(2), c3: chev(3),
+text: st.text,
+onText: (e) => this.setState({ text: e.target.value, checked: false, model: false }),
+check: () => this.setState({ checked: true }),
+checked: st.checked,
+feedback,
+canModel: isSample && !st.model,
+showModel: () => this.setState({ model: true })
+};
+}
+}
+</script>
+</body>
+</html>

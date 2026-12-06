@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordhoard: practice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3443B8}a:hover{color:#232F8A}
+button,textarea{font-family:inherit}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100vh;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#151A2D">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 40px;background:#FFFFFF;border-bottom:1px solid #E1E4EA">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#151A2D;text-decoration:none">Wordhoard</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Home</a>
+<a href="Practice.dc.html" aria-current="page" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:#ECEEF2;color:#151A2D;font-size:15px;font-weight:600;text-decoration:none">Practice</a>
+<a href="Hoard.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Saved</a>
+</nav>
+</header>
+<main style="flex:1;width:100%;max-width:1280px;margin:0 auto;min-width:0;box-sizing:border-box;padding:28px 40px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-0.01em">Practice</h1>
+<span style="font-size:15px;font-weight:600">2 of 8 · about 9 minutes left</span>
+</div>
+<div aria-hidden="true" style="height:8px;border-radius:999px;background:#E1E4EA;overflow:hidden">
+<div style="width:25%;height:100%;border-radius:999px;background:#151A2D"></div>
+</div>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<section style="flex:2 1 500px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:32px 36px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">Sentence task · make it more cautious</p>
+<label for="sentence" style="font-size:15px;line-height:1.5">This claim is too strong. Rewrite it so it is as cautious as the writers were.</label>
+</div>
+<p style="margin:0;font-family:Newsreader,Georgia,serif;font-size:28px;line-height:1.4">Green roofs mitigate peak summer temperatures.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+<span style="font-size:14px;color:#555B6E;margin-right:2px">Ways to soften a claim</span>
+<span style="padding:4px 10px;border-radius:999px;background:#ECEEF2;font-size:13px;font-weight:500">may</span>
+<span style="padding:4px 10px;border-radius:999px;background:#ECEEF2;font-size:13px;font-weight:500">appears to</span>
+<span style="padding:4px 10px;border-radius:999px;background:#ECEEF2;font-size:13px;font-weight:500">studies suggest</span>
+</div>
+<textarea id="sentence" rows="3" value="{{ text }}" onChange="{{ onText }}" style="box-sizing:border-box;width:100%;min-height:96px;padding:14px 16px;border:1.5px solid #8B92A5;border-radius:12px;font-size:17px;line-height:1.5;color:#151A2D;resize:vertical"></textarea>
+<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px">
+<button type="button" onClick="{{ check }}" style="min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:600;border:1.5px solid #151A2D;background:#151A2D;color:#FFFFFF">Check my sentence</button>
+<button type="button" style="min-height:48px;padding:0 22px;border-radius:12px;font-size:15px;font-weight:600;border:1.5px solid #151A2D;background:#FFFFFF;color:#151A2D">Next</button>
+</div>
+<sc-if value="{{ checked }}" hint-placeholder-val="{{ true }}">
+<div role="status" style="padding:16px;border-radius:12px;background:#F5F6F8;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:700">{{ feedbackTitle }}</span>
+<sc-for list="{{ feedback }}" as="f" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">{{ f.label }}</span>
+<span style="font-size:15px;line-height:1.5">{{ f.body }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ canShowFix }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ showFix }}" style="align-self:flex-start;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #151A2D;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">I am stuck: show me the fix</button>
+</sc-if>
+</div>
+</sc-if>
+</section>
+<section style="flex:1 1 250px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:700">This session</h2>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px solid #ECEEF2"><span style="font-size:14px;font-weight:600">Sentence 2</span><span style="font-size:13px;color:#555B6E">Say it back · done</span></li>
+<li aria-current="step" style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;margin:0 -10px;padding:0 10px;border-radius:10px;background:#FBE6A9"><span style="font-size:14px;font-weight:700">Sentence 2</span><span style="font-size:13px;">Make it more cautious · now</span></li>
+<li style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;"><span style="font-size:14px;font-weight:600">mitigate</span><span style="font-size:13px;color:#555B6E">Word from sentence 2 · use it in a new sentence</span></li>
+<li style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px solid #ECEEF2"><span style="font-size:14px;font-weight:600">although</span><span style="font-size:13px;color:#555B6E">Word from sentence 2 · join two ideas</span></li>
+<li style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px solid #ECEEF2"><span style="font-size:14px;font-weight:600">Sentence 4</span><span style="font-size:13px;color:#555B6E">Say who is arguing</span></li>
+<li style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px solid #ECEEF2"><span style="font-size:14px;font-weight:600">it could be argued that</span><span style="font-size:13px;color:#555B6E">Phrase from sentence 4 · how sure is the writer?</span></li>
+<li style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px solid #ECEEF2"><span style="font-size:14px;font-weight:600">Sentence 3</span><span style="font-size:13px;color:#555B6E">Rewrite it, naming the doer</span></li>
+<li style="min-height:50px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:1px solid #ECEEF2"><span style="font-size:14px;font-weight:600">Three-sentence summary</span><span style="font-size:13px;color:#555B6E">Write with three saved items</span></li>
+</ol>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showFeedback":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.sample = 'Green roofs may mitigate the peak summer temperatures in some climates.';
+this.state = { text: this.sample, checked: undefined, fix: false };
+}
+renderVals() {
+const st = this.state;
+const checked = st.checked === undefined ? (this.props.showFeedback ?? true) : st.checked;
+const isSample = st.text.trim() === this.sample;
+let feedback = [
+{ label: 'In the live app', body: 'Wordhoard checks the meaning and grammar of your sentence here. It points to one thing to fix and lets you try before it shows the answer.' }
+];
+if (isSample) {
+feedback = [
+{ label: 'Caution', body: 'Good: “may” and “in some climates” make the claim as careful as the original.' },
+{ label: 'One thing to fix', body: 'Look at “the peak summer temperatures”. Is the sentence about particular temperatures, or temperatures in general? Change it and check again.' }
+];
+if (st.fix) {
+feedback.push({ label: 'The fix', body: 'Drop “the”. A plural noun used in a general sense takes no article: “mitigate peak summer temperatures”.' });
+}
+}
+return {
+text: st.text,
+onText: (e) => this.setState({ text: e.target.value, checked: false, fix: false }),
+check: () => this.setState({ checked: true }),
+checked,
+feedbackTitle: isSample ? 'Nearly there: one thing to fix' : 'Feedback on your sentence',
+feedback,
+canShowFix: isSample && !st.fix,
+showFix: () => this.setState({ fix: true })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wordhoard: word detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3443B8}a:hover{color:#232F8A}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;min-height:100vh;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#151A2D">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:10px 40px;background:#FFFFFF;border-bottom:1px solid #E1E4EA">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#151A2D;text-decoration:none">Wordhoard</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px">
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Home</a>
+<a href="Practice.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Practice</a>
+<a href="Hoard.dc.html" style="min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;color:#555B6E;font-size:15px;font-weight:500;text-decoration:none">Saved</a>
+</nav>
+</header>
+<main style="flex:1;width:100%;max-width:1280px;margin:0 auto;min-width:0;box-sizing:border-box;padding:28px 40px 40px;display:flex;flex-direction:column;gap:20px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-0.01em">Green roofs and urban heat</h1>
+<span style="font-size:14px;color:#555B6E">Climate and Cities · Discussion · section 4 of 4 · 842 words</span>
+</div>
+<a href="Main.dc.html" style="min-height:44px;display:inline-flex;align-items:center;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Back to your library</a>
+</header>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+<article style="flex:2 1 500px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1px solid #E1E4EA;border-radius:16px;padding:40px 56px;display:flex;flex-direction:column;gap:20px;font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.7">
+<p style="margin:0">Urban heat islands are widely regarded as a growing risk to public health. Recent studies suggest that green roofs may <span style="font-weight:600;border-radius:4px;padding:1px 3px;background:#C9D3FF">mitigate</span> peak summer temperatures, although the magnitude of this effect appears to depend on local climate.</p>
+<p style="margin:0;color:#555B6E">The installation of vegetation across dense districts has been associated with cooler nights. However, it could be argued that such interventions benefit wealthier neighbourhoods disproportionately.</p>
+<p style="margin:0;color:#555B6E">Cooling policy cannot be evaluated on temperature alone. A more equitable approach would allocate funding according to exposure rather than property value.</p>
+</article>
+<section aria-label="Word detail" style="flex:1 1 250px;min-width:0;box-sizing:border-box;background:#FFFFFF;border:1.5px solid #151A2D;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-family:Newsreader,Georgia,serif;font-size:40px;font-weight:600;line-height:1.05;letter-spacing:-0.01em">mitigate</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<span style="font-size:14px;color:#555B6E">verb · /ˈmɪtɪɡeɪt/</span>
+<button type="button" style="min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border:1px solid #C5CAD6;border-radius:10px;background:#FFFFFF;color:#151A2D;font-size:14px;font-weight:600">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg>
+Listen</button>
+</div>
+</div>
+<a href="Sentence.dc.html" aria-label="Close word detail" style="flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;color:#151A2D">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+</a>
+</div>
+<sc-if value="{{ guessing }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:16px;font-weight:700">What does it mean in this sentence? Guess first.</h3>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ options }}" as="item" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ item.picked }}" onClick="{{ item.pick }}" style="min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:500;text-align:left;color:#151A2D;background:{{ item.bg }};border:1.5px solid {{ item.border }}">
+<span>{{ item.label }}</span>
+<span style="font-size:13px;font-weight:700;color:{{ item.statusColor }}">{{ item.status }}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{ showHint }}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:12px 14px;border-radius:12px;background:#FBE9F1;font-size:14px;line-height:1.5">Look at what the roofs do to the temperatures, then try again.</p>
+</sc-if>
+<button type="button" onClick="{{ skip }}" style="align-self:flex-start;min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Skip the guess and show me</button>
+</div>
+</sc-if>
+<sc-if value="{{ showMeaning }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="background:#F5F6F8;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#555B6E">Meaning here</span>
+<span style="font-size:18px;font-weight:600;line-height:1.4">To make something less severe or less harmful.</span>
+<span style="font-size:13px;color:#555B6E">{{ guessNote }}</span>
+</div>
+<div style="display:flex;flex-direction:column;border-bottom:1px solid #E1E4EA">
+<sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+<div style="border-top:1px solid #E1E4EA">
+<button type="button" aria-expanded="{{ sec.open }}" onClick="{{ sec.toggle }}" style="width:100%;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;border:0;background:transparent;color:#151A2D;font-size:15px;font-weight:600;text-align:left">
+<span>{{ sec.title }}</span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ sec.chevron }}"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{ sec.open }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:flex-start;padding-bottom:12px">
+<p style="margin:0;font-size:14px;line-height:1.5">{{ sec.body }}</p>
+<sc-if value="{{ sec.report }}" hint-placeholder-val="{{ false }}">
+<button type="button" style="min-height:44px;padding:0 4px;border:0;background:transparent;color:#3443B8;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Report a problem</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<button type="button" aria-pressed="{{ kept }}" onClick="{{ toggleKeep }}" style="flex:1 1 200px;min-height:48px;border-radius:12px;font-size:15px;font-weight:600;border:1.5px solid {{ keepBorder }};background:{{ keepBg }};color:{{ keepColor }}">{{ keepLabel }}</button>
+<a href="Sentence.dc.html" style="min-height:48px;display:inline-flex;align-items:center;padding:0 16px;color:#151A2D;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px">Back to the sentence</a>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startRevealed":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":980}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { picked: undefined, kept: false, skipped: false, open: {} };
+}
+renderVals() {
+const st = this.state;
+const start = (this.props.startRevealed ?? true) ? 'a' : null;
+const picked = st.picked === undefined ? start : st.picked;
+const done = picked === 'a' || st.skipped;
+const kept = st.kept;
+const rows = [
+{ id: 'a', label: 'make less severe', right: true },
+{ id: 'b', label: 'measure exactly', right: false },
+{ id: 'c', label: 'make worse', right: false }
+];
+const options = rows.map((r) => {
+const on = r.id === picked;
+return {
+label: r.label,
+picked: on,
+bg: !on ? '#FFFFFF' : r.right ? '#E3F2EA' : '#FBE9F1',
+border: !on ? '#C5CAD6' : r.right ? '#1E5E43' : '#A21D5B',
+status: !on ? '' : r.right ? 'Correct' : 'Not quite',
+statusColor: r.right ? '#1E5E43' : '#8A174C',
+pick: () => this.setState({ picked: r.id })
+};
+});
+const sections = [
+{ id: 'partners', title: 'Words it often goes with', body: 'mitigate + risk, effects, impact, damage' },
+{ id: 'family', title: 'Word family and your other texts', body: 'mitigation (noun). You have also met mitigate in 2 of your other texts.' },
+{ id: 'l1', title: 'In my language', body: '[TRANSLATION IN THE LANGUAGE THE STUDENT CHOSE IN SETTINGS]' },
+{ id: 'source', title: 'Where this explanation comes from', body: 'Listed in the Academic Vocabulary List. Meaning checked against [DICTIONARY SOURCE].', report: true }
+].map((x) => {
+const open = !!st.open[x.id];
+return {
+title: x.title,
+body: x.body,
+report: !!x.report,
+open,
+chevron: open ? 'rotate(180deg)' : 'none',
+toggle: () => this.setState({ open: { ...st.open, [x.id]: !open } })
+};
+});
+return {
+options,
+sections,
+guessing: !done,
+showHint: !done && (picked === 'b' || picked === 'c'),
+showMeaning: done,
+skip: () => this.setState({ skipped: true }),
+guessNote: picked === 'a' ? 'Your guess was right.' : 'You skipped the guess.',
+kept,
+keepLabel: kept ? 'Saved · first review tomorrow' : 'Save this word',
+keepBg: kept ? '#E3F2EA' : '#151A2D',
+keepBorder: kept ? '#1E5E43' : '#151A2D',
+keepColor: kept ? '#1E5E43' : '#FFFFFF',
+toggleKeep: () => this.setState({ kept: !kept })
+};
+}
+}
+</script>
+</body>
+</html>
